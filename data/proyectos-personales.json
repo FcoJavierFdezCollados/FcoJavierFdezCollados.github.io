@@ -1,0 +1,47 @@
+[
+    {
+        "id": 1,
+        "titulo": "Proyecto de ejemplo 1",
+        "descripcion": "Aquí va la descripción del proyecto.",
+        "planteamiento": "Cómo analizaste el problema, qué diseño elegiste y por qué.",
+        "imagenUrl": null,
+        "repositorioUrl": null,
+        "webUrl": null,
+        "fechaInicio": "2026-12-01",
+        "fechaFin": null,
+        "lenguajes": [
+            "Java"
+        ],
+        "tecnologias": [
+            "Spring Boot",
+            "MySQL"
+        ],
+        "relacionados": [
+            2
+        ],
+        "dificultades": "Lo que más costó y cómo lo resolviste.",
+        "leccionesAprendidas": "Lo que te llevas para el siguiente proyecto."
+    },
+    {
+        "id": 2,
+        "titulo": "Proyecto de ejemplo 2",
+        "descripcion": "Proyecto de ejemplo para ver cómo quedan dos cards juntas.",
+        "planteamiento": "Cómo analizaste el problema, qué diseño elegiste y por qué.",
+        "imagenUrl": null,
+        "repositorioUrl": null,
+        "webUrl": null,
+        "fechaInicio": "2026-12-01",
+        "fechaFin": null,
+        "lenguajes": [
+            "Kotlin"
+        ],
+        "tecnologias": [
+            "Jetpack Compose"
+        ],
+        "relacionados": [
+            1
+        ],
+        "dificultades": "Lo que más costó y cómo lo resolviste.",
+        "leccionesAprendidas": "Lo que te llevas para el siguiente proyecto."
+    }
+]

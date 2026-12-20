@@ -1,0 +1,18 @@
+[
+    {
+        "id": 3,
+        "titulo": "Proyecto con IA de ejemplo",
+        "descripcion": "Aquí no salen tecnologías. Se cuenta cómo has dirigido a la IA.",
+        "planteamiento": "Cómo analizaste el problema, qué diseño elegiste y por qué.",
+        "imagenUrl": null,
+        "repositorioUrl": null,
+        "webUrl": null,
+        "fechaInicio": "2026-12-01",
+        "fechaFin": null,
+        "relacionados": [],
+        "planificacion": "Cómo preparaste el trabajo para la IA: especificaciones y reparto en tareas.",
+        "flujoTrabajo": "Los pasos que seguiste y cómo revisabas lo que hacía.",
+        "agentes": "Qué agentes usaste y de qué se encarga cada uno.",
+        "skillsIA": "Qué skills le diste a la IA y para qué."
+    }
+]

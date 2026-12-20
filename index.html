@@ -1,66 +1,98 @@
 <!DOCTYPE html>
-<html lang="es">
-
+<html lang="es" class="dark" data-bs-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio de Fco. Javier Fdez. Collados">
-  <title>Fco. Javier Fdez. Collados · Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portfolio de proyectos web y mobile.">
+    <title>Desarrollador Web y Mobile · Portfolio</title>
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-  <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+    <!-- Sin defer a propósito: pone el tema antes de pintar la página y evita el fogonazo blanco -->
+    <script src="js/temaInicial.js"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/light.css">
+    <link rel="stylesheet" href="css/dark.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="js/app.js" type="module"></script>
 </head>
-
 <body>
+    <main class="container py-5">
+        <header class="d-flex justify-content-between align-items-start gap-3 mb-5">
+            <div>
+                <h1 class="display-5 fw-semibold mb-2">Desarrollador Web y Mobile</h1>
+                <p class="lead text-body-secondary mb-0">En formación. Estos son mis proyectos.</p>
+            </div>
+            <button id="boton-tema" class="boton-tema" type="button" aria-label="Cambiar entre tema claro y oscuro">
+                <i class="bi bi-circle-half" aria-hidden="true"></i>
+            </button>
+        </header>
 
-  <header class="py-5 border-bottom">
-    <div class="container">
-      <h1 id="full-name" class="display-5 fw-semibold mb-1">Fco. Javier Fdez. Collados</h1>
-      <p id="title" class="lead text-secondary mb-0">Desarrollador Web y Mobile en formación</p>
-    </div>
-  </header>
+        <div class="pestanas mb-5" role="tablist">
+            <button id="pestana-sin-ia" class="pestana seccion-sin-ia active" type="button" role="tab"
+                data-bs-toggle="tab" data-bs-target="#panel-sin-ia" aria-controls="panel-sin-ia" aria-selected="true">
+                <i class="bi bi-code-slash" aria-hidden="true"></i>
+                <span>
+                    <span class="d-block h5 mb-1">Sin IA</span>
+                    <span class="d-block small">Programados por mí</span>
+                </span>
+            </button>
+            <button id="pestana-con-ia" class="pestana seccion-con-ia" type="button" role="tab"
+                data-bs-toggle="tab" data-bs-target="#panel-con-ia" aria-controls="panel-con-ia" aria-selected="false">
+                <i class="bi bi-robot" aria-hidden="true"></i>
+                <span>
+                    <span class="d-block h5 mb-1">Con IA</span>
+                    <span class="d-block small">Código de la IA, dirigida por mí</span>
+                </span>
+            </button>
+        </div>
 
-  <main class="container py-5">
+        <p id="mensaje-error" class="alert alert-danger" role="alert" hidden>No se han podido cargar los proyectos. Inténtalo de nuevo más tarde.</p>
 
-    <div id="load-error" class="alert alert-warning d-none" role="alert">
-      No se han podido cargar los datos del portfolio. Inténtalo de nuevo más tarde.
-    </div>
+        <div class="tab-content">
+            <section id="panel-sin-ia" class="tab-pane fade show active seccion-sin-ia" role="tabpanel" aria-labelledby="pestana-sin-ia">
+                <div id="lista-sin-ia" class="row g-4"></div>
+                <p id="vacio-sin-ia" class="text-body-secondary" hidden>Todavía no hay proyectos publicados en esta sección.</p>
+            </section>
 
-    <section id="skills-section" class="mb-5 d-none">
-      <h2 class="h4 mb-3">Tecnologías</h2>
-      <ul id="skills-list" class="list-unstyled d-flex flex-wrap gap-2 mb-0"></ul>
-    </section>
+            <section id="panel-con-ia" class="tab-pane fade seccion-con-ia" role="tabpanel" aria-labelledby="pestana-con-ia">
+                <div id="lista-con-ia" class="row g-4"></div>
+                <p id="vacio-con-ia" class="text-body-secondary" hidden>Todavía no hay proyectos publicados en esta sección.</p>
+            </section>
+        </div>
+    </main>
 
-    <section id="projects-section" class="mb-5">
-      <h2 class="h4 mb-3">Proyectos</h2>
-      <p id="projects-empty" class="text-secondary d-none">Proyectos en preparación. Vuelve pronto.</p>
-      <div id="projects-list" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"></div>
-    </section>
+    <footer class="container py-4 border-top">
+        <a class="link-body-emphasis text-decoration-none" href="https://github.com/FcoJavierFdezCollados" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github me-2" aria-hidden="true"></i>GitHub
+        </a>
+    </footer>
 
-    <section id="education-section" class="mb-5 d-none">
-      <h2 class="h4 mb-3">Formación</h2>
-      <div id="education-list" class="vstack gap-3"></div>
-    </section>
+    <template id="proyecto-card-template">
+        <div class="col-lg-6">
+            <article class="proyecto-card">
+                <div class="proyecto-imagen"></div>
+                <div class="proyecto-contenido">
+                    <div>
+                        <p class="proyecto-fechas small text-body-secondary mb-1"></p>
+                        <h2 class="proyecto-titulo h4 mb-0"></h2>
+                    </div>
+                    <p class="proyecto-descripcion mb-0"></p>
+                    <div class="proyecto-etiquetas etiquetas"></div>
+                    <div class="mt-auto pt-2">
+                        <a class="proyecto-enlace btn boton-acento">Ver proyecto</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </template>
 
-    <section id="experience-section" class="mb-5 d-none">
-      <h2 class="h4 mb-3">Experiencia</h2>
-      <div id="experience-list" class="vstack gap-3"></div>
-    </section>
-
-  </main>
-
-  <footer class="py-4 border-top">
-    <div class="container d-flex justify-content-between align-items-center small text-secondary">
-      <span>&copy; <span id="year"></span> Fco. Javier Fdez. Collados</span>
-      <a href="https://github.com/FcoJavierFdezCollados" class="link-secondary" target="_blank"
-        rel="noopener noreferrer">
-        <i class="fa-brands fa-github me-1" aria-hidden="true"></i>GitHub
-      </a>
-    </div>
-  </footer>
-
-  <script src="js/app.js" type="module"></script>
+    <template id="etiqueta-template">
+        <span class="etiqueta"></span>
+    </template>
 </body>
-
 </html>
